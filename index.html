@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registro de pedidos</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Registro de pedidos</h1>
+
+    <form id="formulario" novalidate>
+      <label>Nombre del cliente
+        <input id="cliente" name="cliente" type="text" autocomplete="name" required>
+      </label>
+
+      <label>Producto
+        <input id="producto" name="producto" type="text" required>
+      </label>
+
+      <label>Cantidad
+        <input id="cantidad" name="cantidad" type="number" step="any" required>
+      </label>
+
+      <label>Precio unitario (S/)
+        <input id="precio" name="precio" type="number" step="any" required>
+      </label>
+
+      <p id="error" role="alert" hidden></p>
+      <button type="submit">Registrar pedido</button>
+    </form>
+
+    <div aria-live="polite">
+      <section id="resultado" aria-labelledby="titulo-resultado" hidden>
+        <h2 id="titulo-resultado">Resumen del pedido</h2>
+        <dl>
+          <dt>Cliente</dt><dd id="res-cliente"></dd>
+          <dt>Producto</dt><dd id="res-producto"></dd>
+          <dt>Cantidad</dt><dd id="res-cantidad"></dd>
+          <dt>Precio unitario</dt><dd id="res-precio"></dd>
+          <dt>Subtotal</dt><dd id="res-subtotal"></dd>
+          <dt>IGV (18 %)</dt><dd id="res-igv"></dd>
+          <dt>Total con IGV</dt><dd id="res-total"></dd>
+          <dt>Descuento</dt><dd id="res-descuento"></dd>
+          <dt><strong>Total a pagar</strong></dt>
+          <dd><strong id="res-total-final"></strong></dd>
+        </dl>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
